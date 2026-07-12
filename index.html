@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Telsiz</title>
+
+  <!-- PWA manifest -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ff6a00" />
+
+  <!-- iOS'ta "Ana Ekrana Ekle" ile tam ekran ve uygulama gibi acilmasi icin -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Telsiz" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- KATILMA EKRANI -->
+    <section id="join-screen" class="screen">
+      <h1>📻 Telsiz</h1>
+      <p class="subtitle">Aynı kanala giren herkes birbirini duyar</p>
+
+      <label>Adın</label>
+      <input id="input-name" type="text" placeholder="Örn: Ahmet" autocomplete="off" />
+
+      <label>Kanal adı</label>
+      <input id="input-channel" type="text" placeholder="Örn: ekip-1" autocomplete="off" />
+
+      <label>Sunucu adresi</label>
+      <input id="input-server" type="text" placeholder="wss://sunucu-adresin.com" autocomplete="off" />
+
+      <button id="btn-join">Kanala Katıl</button>
+      <p id="join-error" class="error"></p>
+    </section>
+
+    <!-- TELSİZ EKRANI -->
+    <section id="talk-screen" class="screen hidden">
+      <div class="top-bar">
+        <div>
+          <div class="channel-name" id="label-channel">kanal</div>
+          <div class="status" id="label-status">Bağlanıyor…</div>
+        </div>
+        <button id="btn-leave">Ayrıl</button>
+      </div>
+
+      <div class="members" id="members-list"></div>
+
+      <div class="ptt-wrap">
+        <button id="btn-ptt" class="ptt-button">
+          <span id="ptt-label">BASILI TUT<br/>KONUŞ</span>
+        </button>
+      </div>
+
+      <p class="hint" id="hint-text">Konuşmak için düğmeye basılı tut, bırakınca gönderilir.</p>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
